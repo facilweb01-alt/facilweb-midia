@@ -1,0 +1,13 @@
+SEMANA 30/11 a 06/12/2026 · STATUS: PENDENTE de aprovação do Marcelo (enviado em 26/11/2026 pela tarefa semanal).
+Nada commitado em pasta de data, nada agendado no n8n.
+
+Calendário (Brasília -> UTC)
+TER 01/12 15:00 (18:00Z) CARROSSEL 7 "R$ 74 no carrinho e o cliente sumiu?" (abandono de carrinho; é o de 26/11, nunca publicado; hook 78.7) + 3 stories 15:10/15:12/15:14
+QUI 03/12 15:00 (18:00Z) CARROSSEL 7 "Seu garçom ainda corre até o caixa em dezembro?" (POS, fotos reais da maquininha; hook 73.6) + 3 stories 15:10/15:12/15:14
+SÁB 05/12 09:30 (12:30Z) CARROSSEL 7 "Você vendeu R$ 60 pra um cliente novo. Ele vai voltar?" (pontos de fidelidade, sem Black Friday; hook 73.0) + 3 stories 09:40/09:42/09:44
+REEL: só roteiro (roteiro-reel-PENDENTE.txt), aguardando vídeo.
+Legendas: caption.py PRONTA nas 3; detect.py 87.3 / 84.5 / 92.3 APROVADO.
+Artes: gerar_semana.py (padrão v3 de 16/11, logo no selo branco nas 30 peças). Itens do n8n prontos em agenda-n8n.json.
+Pendências: confirmar que o aviso do abandono de carrinho chega pelo WhatsApp (legenda de 05/11 dizia "carrinho abandonado no WhatsApp") e o texto padrão;
+regra de pontos (1 a cada R$ 20 / R$ 1 por ponto / mínimo 5) é exemplo da tela demo; cena da mesa de 12 (03/12) é ilustrativa.
+Métricas (26/11): nenhum post publicado desde 05/11. Os 5 posts aprovados de 16-22/11 não saíram (agenda do n8n nunca foi preenchida).
