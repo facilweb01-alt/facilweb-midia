@@ -1,0 +1,8 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="pt-BR"><voice name="pt-BR-FranciscaNeural"><prosody rate="+8%">
+<bookmark mark="s1"/>Ainda monta a dieta no caderno?<break time="250ms"/>
+<bookmark mark="s2"/>No Nutriforma, <break time="50ms"/>você responde algumas perguntas <break time="50ms"/>e recebe a sua tabela nutricional.<break time="250ms"/>
+<bookmark mark="s3"/>Café, almoço, lanche e jantar, <break time="50ms"/>cada um com o seu horário, <break time="50ms"/>quanto comer <break time="50ms"/>e duas opções de prato.<break time="250ms"/>
+<bookmark mark="s4"/>Tudo dentro das suas calorias <break time="50ms"/>e da sua proteína do dia.<break time="250ms"/>
+<bookmark mark="s5"/>E ela chega em PDF <break time="50ms"/>no seu <sub alias="uótsap">WhatsApp</sub>.<break time="250ms"/>
+<bookmark mark="fim"/>Nutriforma. <break time="150ms"/>Dieta e treino no seu <sub alias="uótsap">WhatsApp</sub>. <break time="200ms"/>Teste grátis por sete dias, sem cartão.
+</prosody></voice></speak>

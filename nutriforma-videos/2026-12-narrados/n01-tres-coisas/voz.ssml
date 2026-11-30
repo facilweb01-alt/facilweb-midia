@@ -1,0 +1,8 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="pt-BR"><voice name="pt-BR-FranciscaNeural"><prosody rate="+8%">
+<bookmark mark="s1"/>Uma foto do prato. <break time="150ms"/>Três coisas que o Nutriforma faz com ela.<break time="250ms"/>
+<bookmark mark="s2"/>Um: <break time="100ms"/>separa cada alimento e a quantidade. <break time="100ms"/>Pão francês, ovo, queijo e café.<break time="250ms"/>
+<bookmark mark="s3"/>Dois: <break time="100ms"/>calcula as calorias e a proteína. <break time="100ms"/>352 calorias e 17 gramas de proteína.<break time="250ms"/>
+<bookmark mark="s4"/>Três: <break time="100ms"/>soma o seu dia e mostra quanto ainda cabe. <break time="100ms"/>Ainda sobram 1.218 calorias.<break time="250ms"/>
+<bookmark mark="s5"/>Tudo numa conversa no <sub alias="uótsap">WhatsApp</sub>, <break time="50ms"/>sem planilha e sem balança.<break time="250ms"/>
+<bookmark mark="fim"/>Nutriforma. <break time="150ms"/>Dieta e treino no seu <sub alias="uótsap">WhatsApp</sub>. <break time="200ms"/>Teste grátis por sete dias, sem cartão.
+</prosody></voice></speak>

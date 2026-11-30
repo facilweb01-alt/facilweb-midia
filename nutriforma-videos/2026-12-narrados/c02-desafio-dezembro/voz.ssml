@@ -1,0 +1,7 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="pt-BR"><voice name="pt-BR-FranciscaNeural"><prosody rate="+8%">
+<bookmark mark="s1"/>Topa um desafio em dezembro?<break time="250ms"/>
+<bookmark mark="s2"/>60 refeições registradas <break time="80ms"/>e 12 treinos no mês.<break time="250ms"/>
+<bookmark mark="s3"/>A barra enche a cada foto e a cada treino, <break time="50ms"/>direto na tela Hoje do app. <break time="150ms"/>E ainda mostra quanto falta por dia até o fim do mês.<break time="250ms"/>
+<bookmark mark="s4"/>Concluiu? <break time="80ms"/>O seu card ganha o selo do desafio de dezembro.<break time="250ms"/>
+<bookmark mark="fim"/>Nutriforma. <break time="150ms"/>Dieta e treino no seu <sub alias="uótsap">WhatsApp</sub>. <break time="200ms"/>Teste grátis por sete dias, sem cartão.
+</prosody></voice></speak>
