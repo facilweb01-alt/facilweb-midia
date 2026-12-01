@@ -202,6 +202,50 @@ B.corrida = function (c, el) {
     $(".brilhoD", D);
   };
 };
+
+// ---------- cenas novas (01/12/2026): câmera das fotos do corpo (como no app) e cartão das medidas ----------
+const SIL_FRENTE = '<ellipse cx="50" cy="22" rx="9" ry="11"/><path d="M41 34 Q50 38 59 34 L74 42 L84 92 L77 94 L68 58 L66 98 L64 188 L54 188 L51 112 L49 112 L46 188 L36 188 L34 98 L32 58 L23 94 L16 92 L26 42 Z"/>';
+const SIL_LADO = '<ellipse cx="50" cy="22" rx="9" ry="11"/><path d="M46 34 L56 34 Q62 44 60 60 Q64 78 60 98 L62 188 L50 188 L48 112 L45 188 L38 188 L40 98 Q36 78 40 60 Q38 44 46 34 Z"/>';
+B.camcorpo = function (c, el) {
+  const P = c.painel || { x: 160, y: 250, w: 760, h: 1150 };
+  const cam = mk("div", "cam", null, el); set(cam, { left: P.x + "px", top: P.y + "px", width: P.w + "px", height: P.h + "px" });
+  const v = midia(c.src, cam, "camVid");
+  const sil = mk("div", "camSil", `<svg viewBox="0 0 100 200"><g fill="none" stroke="white" stroke-opacity="0.85" stroke-width="1.2" stroke-dasharray="3 2">${SIL_FRENTE}</g></svg>`, cam);
+  const anel = mk("div", "camAnel", "<i></i><span>Medindo a cintura…</span>", cam);
+  const topo = mk("div", "camTopo", "Foto 1 de 2: de frente", cam);
+  const pe = mk("div", "camPe", `<p>Ótimo! Fique parado…</p><div class="disparo"></div>`, cam);
+  const conta = mk("div", "camConta", "", cam); const brilho = mk("div", "brilhoV", null, cam);
+  const th = mk("div", "camThumb", `<div class="tv"></div><b>✓</b>`, el); const thv = midia(c.src, $(".tv", th));
+  let modo = "";
+  return t => {
+    const kin = back(lin(t, c.t0, c.t0 + 0.5)); set(cam, { opacity: Math.min(1, Math.max(0, kin * 1.4)), transform: `scale(${0.88 + 0.12 * Math.min(kin, 1.04)})` });
+    const f1 = em(c.foto1, c), ld = em(c.lado, c), f2 = em(c.foto2 ?? 0, c);
+    const tv = (c.ini || 0) + (Math.min(t, f1) - c.t0) * (c.vel || 0.3);
+    tarefas.push(seek(v, tv)); tarefas.push(seek(thv, (c.ini || 0) + (f1 - c.t0) * (c.vel || 0.3)));
+    // contagem 3-2-1 antes da 1ª foto
+    const dc = f1 - t; conta.textContent = dc > 0 && dc <= 1.2 ? String(Math.ceil(dc / 0.4)) : "";
+    conta.style.transform = `scale(${dc > 0 ? 1.25 - 0.25 * eo((1.2 - dc) % 0.4 / 0.4) : 1})`;
+    const novo = t >= ld ? "lado" : "frente";
+    if (novo !== modo) { modo = novo; topo.textContent = novo === "lado" ? "Foto 2 de 2: de lado" : "Foto 1 de 2: de frente"; $("g", sil).innerHTML = novo === "lado" ? SIL_LADO : SIL_FRENTE; }
+    const kl = eo(lin(t, ld - 0.1, ld + 0.25)); v.style.opacity = 1 - kl; cam.style.background = "#000";
+    set(sil, { opacity: 0.9 });
+    let fl = 0; [f1, f2].forEach(a => { if (t >= a) fl = Math.max(fl, 0.95 * Math.exp(-6 * (t - a))); }); brilho.style.opacity = fl;
+    $("p", pe).textContent = t >= ld ? (t >= f2 ? "Pronto! Medindo no seu celular…" : "Agora de lado. Fique parado…") : (t >= f1 ? "Foto 1 ✓" : "Ótimo! Fique parado…");
+    const kt = back(lin(t, f1 + 0.25, f1 + 0.6)); set(th, { display: t >= f1 + 0.25 ? "block" : "none", left: (P.x + P.w - 210) + "px", top: (P.y + 90) + "px", transform: `scale(${Math.max(0, kt)}) rotate(${4 - (1 - kt) * 20}deg)` });
+    const ka = lin(t, ld + 0.2, ld + 0.5); set(anel, { opacity: ka, transform: `translate(-50%,-50%) scale(${0.9 + 0.08 * Math.sin(t * 6)})` });
+  };
+};
+B.medida = function (c, el) {
+  const C = mk("div", "medCard", `<div class="mt">${c.titulo || "Suas medidas"}</div><div class="mg"><div><small>Cintura</small><b class="v1">0</b><span>cm</span></div><div><small>Gordura (estimativa)</small><b class="v2">0</b><span>%</span></div></div><div class="mn">Estimativa, não é exame</div>`, el);
+  const selo = mk("div", "medSelo", c.selo || "🔒 As fotos ficam só no seu celular", el);
+  return t => {
+    const k = back(lin(t, c.t0, c.t0 + 0.45)); set(C, { opacity: Math.min(1, Math.max(0, k)), transform: `translateY(${(1 - Math.min(k, 1)) * 500}px) rotate(${-2 + (1 - k) * 8}deg)` });
+    const a1 = em(c.em1, c), a2 = em(c.em2, c);
+    $(".v1", C).textContent = t < a1 - 0.05 ? "–" : fmt(c.cintura * (0.7 + 0.3 * eo(lin(t, a1 - 0.05, a1 + 0.8))), 1);
+    const p2 = eo(lin(t, a2 - 0.05, a2 + 0.8)); $(".v2", C).textContent = t < a2 - 0.05 ? "–" : `${Math.round(c.gmin * (0.6 + 0.4 * p2))}–${Math.round(c.gmax * (0.6 + 0.4 * p2))}`;
+    const as = em(c.selo_em, c), ks = back(lin(t, as, as + 0.4)); set(selo, { display: t >= as ? "block" : "none", transform: `translateX(-50%) rotate(${-3 + (1 - ks) * 15}deg) scale(${Math.max(0, ks)})` });
+  };
+};
 cenas.forEach(c => { c.el = mk("div", "cena", null, palco); c.up = B[c.tipo](c, c.el); });
 
 // ---------- legenda ----------

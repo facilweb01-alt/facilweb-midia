@@ -119,3 +119,29 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1640;font-fam
 .fotoD img{width:100%;height:100%;object-fit:cover}
 .pista .ok{position:absolute;left:50%;top:430px;margin-left:-70px;width:140px;height:140px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font:900 90px Inter;color:#fff;box-shadow:0 14px 34px #0008}
 .pista .res{position:absolute;left:20px;right:20px;top:600px;text-align:center;font-family:"Archivo Black";font-size:46px;line-height:1.08}
+
+/* 01/12/2026: câmera do corpo e cartão das medidas */
+.cam{position:absolute;border-radius:54px;overflow:hidden;background:#000;box-shadow:0 40px 100px #000b;border:8px solid #1d2335}
+.cam .camVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camSil{position:absolute;left:50%;top:50%;height:88%;aspect-ratio:1/2;transform:translate(-50%,-48%)}
+.camSil svg{width:100%;height:100%}
+.camTopo{position:absolute;left:0;right:0;top:0;padding:30px 20px 46px;text-align:center;font:800 36px Inter;background:linear-gradient(180deg,#000c,#0000)}
+.camPe{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 26px;text-align:center;background:linear-gradient(0deg,#000d,#0000)}
+.camPe p{font:800 36px Inter;margin-bottom:18px}
+.camPe .disparo{width:110px;height:110px;border-radius:50%;border:8px solid #fff;background:#ffffff55;margin:0 auto}
+.camConta{position:absolute;left:0;right:0;top:40%;text-align:center;font-family:"Archivo Black";font-size:260px;line-height:1;text-shadow:0 10px 40px #000a}
+.camThumb{position:absolute;width:180px;height:272px;border-radius:24px;border:6px solid #fff;overflow:hidden;box-shadow:0 18px 40px #000a;transform-origin:top right}
+.camThumb .tv,.camThumb .tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camThumb b{position:absolute;right:8px;bottom:8px;width:56px;height:56px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font:900 34px Inter}
+.camAnel{position:absolute;left:50%;top:48%;width:300px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.camAnel i{display:block;width:240px;height:80px;border-radius:50%;border:10px solid var(--ama);box-shadow:0 0 40px #f7c64a}
+.camAnel span{font:800 34px Inter;padding:10px 22px;border-radius:999px;background:#000a;white-space:nowrap}
+.medCard{position:absolute;left:70px;right:70px;top:400px;border-radius:44px;background:#fff;color:var(--tinta);padding:44px 44px 36px;box-shadow:0 40px 90px #0009}
+.medCard .mt{font-family:"Archivo Black";font-size:56px}
+.medCard .mg{display:flex;gap:30px;margin-top:34px}
+.medCard .mg>div{flex:1;background:#eef2fb;border-radius:30px;padding:26px 24px}
+.medCard small{display:block;font:800 30px Inter;color:#5a6680;margin-bottom:8px}
+.medCard b{font-family:"Archivo Black";font-size:96px;line-height:1;color:var(--cob)}
+.medCard .mg span{font-family:"Archivo Black";font-size:44px;color:var(--cob);margin-left:6px}
+.medCard .mn{margin-top:26px;font:700 28px Inter;color:#7a849c}
+.medSelo{position:absolute;left:50%;top:1010px;padding:22px 38px;border-radius:999px;background:var(--ama);color:var(--tinta);font:900 40px Inter;white-space:nowrap;box-shadow:0 20px 50px #0007}

@@ -34,6 +34,13 @@ for c in cenas:  # 01/12/2026: visor (obturador na foto, pop em cada alimento) e
         h.append((SHUTTER, em(c.get("mira"), c), "peak", -4, 3))
         for p in c.get("pontos", []):
             h.append((POP, em(p.get("em"), c), "peak", -6, 1))
+    if c["tipo"] == "camcorpo":
+        h.append((SHUTTER, em(c.get("foto1"), c), "peak", -4, 3))
+        if isinstance(c.get("foto2"), str) or (isinstance(c.get("foto2"), (int, float)) and c["foto2"] < 60):
+            h.append((SHUTTER, em(c.get("foto2"), c), "peak", -4, 2))
+    if c["tipo"] == "medida":
+        for k in ("em1", "em2", "selo_em"):
+            h.append((POP, em(c.get(k), c), "peak", -6, 1))
     if c["tipo"] == "corrida":
         h.append((SHUTTER, em(c["dir"].get("em"), c), "peak", -4, 3))
 for i, c in enumerate(cenas):

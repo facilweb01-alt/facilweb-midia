@@ -31,6 +31,8 @@ def desfocar(origem, destino, t=1.0):
     if origem.endswith(".mp4"):
         tmp = destino + ".png"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", origem, "-frames:v", "1", tmp], check=True)
+        if not os.path.exists(tmp):  # vídeo curto (recorte de 1 s): pega o meio
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.4", "-i", origem, "-frames:v", "1", tmp], check=True)
         origem = tmp
     im = Image.open(origem).convert("RGB")
     im.thumbnail((540, 960))
@@ -285,6 +287,59 @@ V["n03-uma-foto"] = dict(
         {"tipo": "fone", "marca": "s5", "src": "chat-milho.mp4", "ini": 0.4, "vel": 1.2,
          "tags": [{"small": "Hoje", "txt": "797 de 1.570 kcal", "em": "soma", "x": 520, "y": 330, "r": 4, "am": True}]},
         FIM_PADRAO,
+    ])
+
+
+V["n04-corpo-prato"] = dict(
+    ssml=[
+        f"Veja o seu corpo mudar {B(50)}com duas fotos: {B(80)}uma de frente {B(250)}e outra de lado.",
+        f"O próprio celular mede a cintura {B(50)}e estima o percentual de gordura. {B(100)}E as fotos não saem do aparelho.",
+        f"A cada nova medida, {B(50)}o gráfico mostra a sua evolução.",
+        f"E na comida, {B(50)}é uma foto do prato: {B(80)}arroz, {B(50)}carne moída, {B(50)}milho {B(50)}e vinagrete. {B(100)}445 calorias.",
+        f"Você manda no {ZAP}, {B(50)}toca em registrar {B(50)}e o dia soma sozinho.",
+    ],
+    letreiro=["SEU CORPO ", "SEU PRATO ", "NUMA FOTO "],
+    destaques=["corpo", "mudar", "fotos", "frente", "lado", "cintura", "gordura", "aparelho", "gráfico", "evolução", "foto", "prato", "arroz", "carne", "milho", "vinagrete", "445", "WhatsApp", "registrar", "soma", "grátis"],
+    cenas=[
+        {"tipo": "camcorpo", "marca": "s1", "src": "corpo-frente-a.mp4", "ini": 0.1, "vel": 0.2, "foto1": "frente", "lado": "lado", "foto2": 4.4, "legenda_y": 1450},
+        {"tipo": "medida", "marca": "s2", "titulo": "Suas medidas", "cintura": 90.4, "gmin": 23, "gmax": 29, "em1": "cintura", "em2": "gordura", "selo_em": "fotos", "fundo": "corpo-frente-a.mp4", "legenda_y": 1300},
+        {"tipo": "fone", "marca": "s3", "src": "tela-corpo.png", "story": True, "y": 330, "escala": 0.92,
+         "tags": [{"small": "Cintura", "txt": "caiu 3,6 cm", "em": "gráfico", "x": 560, "y": 600, "r": 4, "am": True}]},
+        {"tipo": "scan", "marca": "s4", "src": "p4929692.jpg", "fundo": "p4929692.jpg", "mira": "foto", "varre": "foto", "varre_dur": 1.0, "rotulo": "📸 Foto do almoço", "legenda_y": 1450,
+         "pontos": [
+            {"x": 0.71, "y": 0.62, "small": "120 g", "txt": "Arroz", "em": "arroz", "tx": 700, "ty": 1060, "lx": 40, "ly": 20, "r": 3},
+            {"x": 0.49, "y": 0.53, "small": "100 g", "txt": "Carne moída", "em": "carne", "tx": 80, "ty": 620, "lx": 300, "ly": 60, "r": -3},
+            {"x": 0.44, "y": 0.27, "small": "60 g", "txt": "Milho", "em": "milho", "tx": 640, "ty": 350, "lx": 20, "ly": 60, "r": 3},
+            {"x": 0.30, "y": 0.67, "small": "70 g", "txt": "Vinagrete", "em": "vinagrete", "tx": 90, "ty": 1100, "lx": 200, "ly": 10, "r": -3},
+            {"x": 0.50, "y": 0.50, "small": "Total", "txt": "445 kcal", "em": "445", "tx": 330, "ty": 840, "lx": 170, "ly": 0, "r": -2, "am": True}]},
+        {"tipo": "fone", "marca": "s5", "src": "chat-milho.mp4", "ini": 1.3, "vel": 1.2,
+         "tags": [{"small": "Hoje", "txt": "797 de 1.570 kcal", "em": "soma", "x": 520, "y": 330, "r": 4, "am": True}]},
+        {"tipo": "fim", "marca": "fim", "titulo_em": "Dieta", "nota_em": "grátis", "sub": "Fotos e medidas do corpo, treino do dia<br>e calorias pela foto do prato"},
+    ])
+
+V["n05-tres-funcoes"] = dict(
+    ssml=[
+        f"O Nutriforma junta três coisas num app só: {B(80)}o seu corpo, {B(50)}o seu treino {B(50)}e o seu prato.",
+        f"Um: {B(80)}duas fotos do corpo, {B(50)}de frente {B(250)}e de lado. {B(100)}E o celular mede a cintura e estima o percentual de gordura.",
+        f"Dois: {B(80)}o treino do dia chega no seu {ZAP}, {B(50)}com foto de cada movimento. {B(100)}Terminou? {B(50)}Responde: treino feito.",
+        f"Três: {B(80)}a foto do prato. {B(80)}Carne, {B(50)}batata, {B(50)}brócolis {B(50)}e feijão: {B(100)}348 calorias {B(50)}e 37 gramas de proteína.",
+    ],
+    letreiro=["CORPO TREINO PRATO ", "NUM APP SÓ ", "CORPO TREINO PRATO "],
+    destaques=["três", "corpo", "treino", "prato", "fotos", "frente", "lado", "cintura", "gordura", "WhatsApp", "foto", "movimento", "feito", "carne", "batata", "brócolis", "feijão", "348", "37", "proteína", "grátis"],
+    cenas=[
+        {"tipo": "grade", "marca": "s1", "cols": 1, "titulo": 'Três funções<br><span class="am">num app só</span>', "fundo": "acad2_5837806.mp4", "itens": [
+            {"txt": "📸 Fotos e medidas do corpo", "em": "corpo"}, {"txt": "🏋️ Treino do dia", "em": "treino"}, {"txt": "🍽️ Calorias pela foto do prato", "em": "prato"}]},
+        {"tipo": "camcorpo", "marca": "s2", "src": "corpo-frente-b.mp4", "ini": 0.05, "vel": 0.25, "foto1": "frente", "lado": "lado", "foto2": "celular", "legenda_y": 1450},
+        {"tipo": "fone", "marca": "s3", "src": "chat-treinob.mp4", "ini": 0.4, "vel": 0.8, "topo": {"n": "2", "t": "Treino do dia<br>no WhatsApp"}, "y": 470, "escala": 0.86, "fundo": "acad2_5837806.mp4",
+         "tags": [{"small": "Você", "txt": "treino feito 💪", "em": "feito", "x": 520, "y": 1180, "r": 4, "am": True}]},
+        {"tipo": "scan", "marca": "s4", "src": "p9218614.jpg", "fundo": "p9218614.jpg", "mira": "foto", "varre": "foto", "varre_dur": 1.0, "rotulo": "3. Foto do prato", "legenda_y": 1450,
+         "pontos": [
+            {"x": 0.52, "y": 0.45, "small": "100 g", "txt": "Carne assada", "em": "carne", "tx": 560, "ty": 380, "lx": 60, "ly": 60, "r": 3},
+            {"x": 0.33, "y": 0.33, "small": "100 g", "txt": "Batata", "em": "batata", "tx": 90, "ty": 360, "lx": 150, "ly": 60, "r": -3},
+            {"x": 0.20, "y": 0.63, "small": "60 g", "txt": "Brócolis", "em": "brócolis", "tx": 90, "ty": 1080, "lx": 100, "ly": 10, "r": -3},
+            {"x": 0.45, "y": 0.77, "small": "80 g", "txt": "Feijão", "em": "feijão", "tx": 640, "ty": 1080, "lx": 40, "ly": 10, "r": 3},
+            {"x": 0.50, "y": 0.55, "small": "Total", "txt": "348 kcal", "em": "348", "tx": 340, "ty": 760, "lx": 170, "ly": 0, "r": -2, "am": True}]},
+        {"tipo": "fim", "marca": "fim", "titulo_em": "Dieta", "nota_em": "grátis", "sub": "Fotos e medidas do corpo, treino do dia<br>e calorias pela foto do prato"},
     ])
 
 
