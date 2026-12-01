@@ -1,0 +1,8 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="pt-BR"><voice name="pt-BR-FranciscaNeural"><prosody rate="+8%">
+<bookmark mark="s1"/>Para saber as calorias do almoço, <break time="50ms"/>você só precisa disso: <break time="100ms"/>uma foto.<break time="250ms"/>
+<bookmark mark="s2"/>O Nutriforma reconhece cada alimento e estima a quantidade: <break time="80ms"/>arroz, <break time="50ms"/>carne moída, <break time="50ms"/>milho <break time="50ms"/>e vinagrete.<break time="250ms"/>
+<bookmark mark="s3"/>Deu 445 calorias <break time="50ms"/>e 32 gramas de proteína.<break time="250ms"/>
+<bookmark mark="s4"/>Sem buscar alimento por alimento, <break time="50ms"/>sem escolher porção. <break time="100ms"/>É uma foto e pronto.<break time="250ms"/>
+<bookmark mark="s5"/>Você manda no <sub alias="uótsap">WhatsApp</sub>, <break time="50ms"/>confere e toca em registrar. <break time="100ms"/>E o seu dia já soma sozinho.<break time="250ms"/>
+<bookmark mark="fim"/>Nutriforma. <break time="150ms"/>Dieta e treino no seu <sub alias="uótsap">WhatsApp</sub>. <break time="200ms"/>Teste grátis por sete dias, sem cartão.
+</prosody></voice></speak>

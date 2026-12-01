@@ -142,6 +142,66 @@ const B = {
     };
   },
 };
+
+// ---------- cenas novas (01/12/2026): visor de câmera que reconhece o prato e corrida "na mão × foto" ----------
+B.scan = function (c, el) {
+  const V = c.visor || { x: 60, y: 300, w: 960 };
+  const vis = mk("div", "visor", null, el); set(vis, { left: V.x + "px", top: V.y + "px", width: V.w + "px", height: V.w + "px" });
+  const im = midia(c.src, vis); const lz = mk("div", "laser", null, vis); const brilho = mk("div", "brilhoV", null, vis);
+  const cantos = [0, 1, 2, 3].map(i => mk("div", "canto c" + i, null, el));
+  const rotulo = c.rotulo ? mk("div", "rotuloV", c.rotulo, el) : null;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "fios"); svg.setAttribute("viewBox", "0 0 1080 1920"); el.appendChild(svg);
+  const P = (c.pontos || []).map(p => {
+    const px = V.x + p.x * V.w, py = V.y + p.y * V.w;
+    const d = mk("div", "ponto", null, el); set(d, { left: (px - 22) + "px", top: (py - 22) + "px" });
+    const ln = document.createElementNS("http://www.w3.org/2000/svg", "line"); ln.setAttribute("x1", px); ln.setAttribute("y1", py); svg.appendChild(ln);
+    const tg = mk("div", "tag tagScan" + (p.am ? " am" : ""), (p.small ? `<small>${p.small}</small>` : "") + p.txt, el); set(tg, { left: p.tx + "px", top: p.ty + "px" });
+    return { p, px, py, d, ln, tg };
+  });
+  return t => {
+    const a = em(c.mira, c), kin = back(lin(t, c.t0, c.t0 + 0.5));
+    set(vis, { transform: `scale(${0.85 + 0.15 * Math.min(kin, 1.05)})`, opacity: Math.min(1, Math.max(0, kin * 1.5)) });
+    set(im, { transform: `scale(${1.12 - 0.08 * lin(t, c.t0, c.t1)})` });
+    // cantos do visor: abertos e soltos até a palavra da foto, depois travam no prato
+    const ks = back(lin(t, a - 0.15, a + 0.2)); const folga = 70 * (1 - Math.min(ks, 1)) + 10 * Math.sin(t * 6) * (1 - lin(t, a - 0.2, a));
+    [[V.x - 20 - folga, V.y - 20 - folga], [V.x + V.w - 100 + 20 + folga, V.y - 20 - folga], [V.x - 20 - folga, V.y + V.w - 100 + 20 + folga], [V.x + V.w - 100 + 20 + folga, V.y + V.w - 100 + 20 + folga]].forEach(([x, y], i) => set(cantos[i], { left: x + "px", top: y + "px", opacity: Math.min(1, Math.max(0, kin)), borderColor: t >= a ? "#f7c64a" : "#ffffff" }));
+    if (rotulo) set(rotulo, { opacity: Math.min(1, Math.max(0, kin)), left: V.x + "px", top: (V.y + V.w + 26) + "px" });
+    brilho.style.opacity = t >= a ? 0.9 * Math.exp(-5 * (t - a)) : 0;
+    // laser varre o prato depois da foto
+    const v0 = em(c.varre ?? 1.0, c), kv = lin(t, v0, v0 + (c.varre_dur || 1.1));
+    set(lz, { top: (kv * 100) + "%", opacity: kv > 0 && kv < 1 ? 1 : 0 });
+    P.forEach(({ p, px, py, d, ln, tg }) => {
+      const b = em(p.em, c), kp = back(lin(t, b - 0.1, b + 0.25)), on = t >= b - 0.1;
+      set(d, { display: on ? "block" : "none", transform: `scale(${Math.max(0, kp) * (1 + 0.15 * Math.sin((t - b) * 7))})` });
+      const kt = back(lin(t, b, b + 0.35)); set(tg, { display: t >= b ? "block" : "none", opacity: Math.min(1, kt * 1.4), transform: `scale(${0.6 + 0.4 * kt}) rotate(${p.r || 0}deg)` });
+      const r = tg.getBoundingClientRect ? null : null; const cx = p.tx + (p.lx ?? 60), cy = p.ty + (p.ly ?? 50); const kl = eo(lin(t, b, b + 0.3));
+      ln.setAttribute("x2", px + (cx - px) * kl); ln.setAttribute("y2", py + (cy - py) * kl); ln.style.opacity = on ? 1 : 0;
+    });
+  };
+};
+B.corrida = function (c, el) {
+  const ti = mk("div", "gtitulo", c.titulo, el);
+  const E = mk("div", "pista esq", `<div class="cab">${c.esq.rot}</div><div class="linhas"></div><div class="ampulheta">⏳</div>`, el);
+  const D = mk("div", "pista dir", `<div class="cab">${c.dir.rot}</div><div class="fotoD"><img src="${c.src}"></div><div class="ok">✓</div><div class="res">${c.dir.res}</div>`, el);
+  const linhas = c.esq.itens.map(x => { const r = mk("div", "busca", `<span class="lupa">🔍</span><span class="txt"></span><span class="cur">|</span><div class="porc">Porção?<b>⌄</b></div>`, $(".linhas", E)); return { x, r }; });
+  return t => {
+    const k = back(lin(t, c.t0, c.t0 + 0.4)); set(ti, { opacity: Math.min(1, Math.max(0, k)), transform: `translateY(${(1 - k) * 40}px)` });
+    const ke = back(lin(t, c.t0 + 0.1, c.t0 + 0.5)), kd = back(lin(t, c.t0 + 0.2, c.t0 + 0.6));
+    set(E, { opacity: Math.min(1, Math.max(0, ke)), transform: `translateX(${(1 - Math.min(ke, 1)) * -600}px) rotate(-2deg)` });
+    set(D, { opacity: Math.min(1, Math.max(0, kd)), transform: `translateX(${(1 - Math.min(kd, 1)) * 600}px) rotate(2deg)` });
+    const passo = c.esq.passo || 0.75; const t0 = c.t0 + 0.45;
+    linhas.forEach(({ x, r }, i) => {
+      const a = t0 + i * passo, q = lin(t, a, a + passo * 0.6); r.style.display = t >= a ? "flex" : "none";
+      $(".txt", r).textContent = x.slice(0, Math.round(q * x.length)); $(".cur", r).style.opacity = q < 1 && Math.sin(t * 20) > 0 ? 1 : 0;
+      const kp = back(lin(t, a + passo * 0.6, a + passo * 0.9)); set($(".porc", r), { opacity: Math.min(1, Math.max(0, kp)), transform: `scale(${0.7 + 0.3 * Math.min(kp, 1)})` });
+    });
+    set($(".ampulheta", E), { transform: `rotate(${Math.floor(t * 1.2) * 180 + 180 * eio((t * 1.2) % 1)}deg)` });
+    const f = em(c.dir.em, c), kf = back(lin(t, f - 0.05, f + 0.3)), ko = back(lin(t, f + 0.35, f + 0.65));
+    set($(".fotoD", D), { opacity: t >= f - 0.05 ? 1 : 0.15, transform: `scale(${t >= f - 0.05 ? 0.8 + 0.2 * Math.min(kf, 1.1) : 0.8})`, filter: t >= f - 0.05 ? "none" : "grayscale(1) blur(6px)" });
+    set($(".ok", D), { transform: `scale(${Math.max(0, ko)}) rotate(${(1 - ko) * -40}deg)` }); set($(".res", D), { opacity: Math.min(1, Math.max(0, ko)), transform: `translateY(${(1 - Math.min(ko, 1)) * 30}px)` });
+    $(".brilhoD", D);
+  };
+};
 cenas.forEach(c => { c.el = mk("div", "cena", null, palco); c.up = B[c.tipo](c, c.el); });
 
 // ---------- legenda ----------

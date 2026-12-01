@@ -29,6 +29,13 @@ def em(x, c):
 
 
 h = [(IMPACTO, 0.45, "peak", -4, 3)]
+for c in cenas:  # 01/12/2026: visor (obturador na foto, pop em cada alimento) e corrida (obturador na foto)
+    if c["tipo"] == "scan":
+        h.append((SHUTTER, em(c.get("mira"), c), "peak", -4, 3))
+        for p in c.get("pontos", []):
+            h.append((POP, em(p.get("em"), c), "peak", -6, 1))
+    if c["tipo"] == "corrida":
+        h.append((SHUTTER, em(c["dir"].get("em"), c), "peak", -4, 3))
 for i, c in enumerate(cenas):
     if i == 0:
         continue
