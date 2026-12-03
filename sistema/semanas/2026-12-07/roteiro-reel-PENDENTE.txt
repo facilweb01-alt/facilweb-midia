@@ -1,0 +1,11 @@
+REEL (PENDENTE: precisa do vídeo gravado pelo Marcelo) · sugestão para QUA 09/12 ou SEX 11/12, 15h
+Tema: frete grátis acima de R$ 70 · 20 a 25 s · gravação de tela do celular + painel (sem narração ou com voz)
+
+0-3 s  Celular no cardápio, carrinho com R$ 62 e a taxa de entrega aparecendo. Texto na tela: "Seu delivery perde pedido de R$ 62 por causa do frete?"
+3-8 s  Dedo vai fechar o app. Texto: "O cliente desiste na taxa de entrega."
+8-14 s Painel Fácil Web, barra do topo: digitar 70,00 em "Grátis acima" e ligar a chave. Texto: "Frete grátis acima de R$ 70"
+14-20 s Volta pro celular: cliente coloca a sobremesa, subtotal R$ 74, entrega grátis, finaliza. Texto: "Ele completa o pedido"
+20-25 s Pedido entrando no painel. Encerramento: logo + "O frete vira motivo pra pedir" + @facilweb (sem chamada na tela final).
+Acabamento: OpusClip (efeitos sonoros nas viradas), conforme OPERACAO.md.
+Legenda: reaproveitar a de 08/12 com a primeira linha do reel.
+Pendente: o vídeo; confirmar como o cliente vê o frete grátis no cardápio (aviso de quanto falta? só some a taxa?).

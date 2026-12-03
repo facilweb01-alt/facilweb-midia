@@ -1,0 +1,15 @@
+SEMANA 07 a 13/12/2026 · STATUS: PENDENTE de aprovação do Marcelo (enviado em 03/12/2026 pela tarefa semanal).
+Nada commitado em pasta de data, nada agendado no n8n.
+
+Calendário (Brasília -> UTC)
+TER 08/12 15:00 (18:00Z) CARROSSEL 7 "Seu delivery perde pedido de R$ 62 por causa do frete?" (frete grátis acima de R$ 70 + tempo de entrega/retirada; hook 77.8) + 3 stories 15:10/15:12/15:14
+QUI 10/12 15:00 (18:00Z) CARROSSEL 7 "Seu restaurante posta a pizza às 19h e ninguém acha o link?" (módulo Posts; hook 77.8) + 3 stories 15:10/15:12/15:14
+SÁB 12/12 09:30 (12:30Z) CARROSSEL 7 "Seu cupom de Natal de 10% ainda vale em janeiro?" (cupons com mínimo, validade, quantidade; hook 80.8) + 3 stories 09:40/09:42/09:44
+REEL: só roteiro (roteiro-reel-PENDENTE.txt, frete grátis), aguardando vídeo.
+Legendas: caption.py PRONTA nas 3; detect.py 73.9 / 78.5 / 83.6 APROVADO.
+Artes: gerar_semana.py (padrão v3 de 16/11, logo no selo branco nas 30 peças); recortes de telas reais em fotos/. Itens do n8n prontos em agenda-n8n.json (12 itens).
+Pendências para o Marcelo: (08/12) confirmar que "Grátis acima" no topo do painel é o frete grátis por valor do pedido e que o tempo de entrega/retirada aparece pro cliente;
+(10/12) confirmar como o lojista tira a arte do módulo Posts pra postar (baixa? compartilha?) e se vale para todos os planos;
+(12/12) confirmar que o cardápio aplica sozinho mínimo/validade/quantidade do cupom e como funciona o cupom de aniversariante. NATAL10, R$ 62, R$ 70 e R$ 30 são exemplos.
+Métricas: conector da Meta (Pipeboard) no limite semanal em 03/12; sem números novos.
+Pacotes anteriores (23-29/11 e 30/11-06/12) seguem sem aprovação e não publicados.
