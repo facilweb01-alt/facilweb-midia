@@ -13,3 +13,4 @@ Pendências para o Marcelo: (08/12) confirmar que "Grátis acima" no topo do pai
 (12/12) confirmar que o cardápio aplica sozinho mínimo/validade/quantidade do cupom e como funciona o cupom de aniversariante. NATAL10, R$ 62, R$ 70 e R$ 30 são exemplos.
 Métricas: conector da Meta (Pipeboard) no limite semanal em 03/12; sem números novos.
 Pacotes anteriores (23-29/11 e 30/11-06/12) seguem sem aprovação e não publicados.
+Prévia para aprovação: https://claude.ai/artifact/4FrH7j7BLPnrK6gd7zf2HE
