@@ -1,0 +1,11 @@
+REEL (PENDENTE: precisa do vídeo gravado pelo Marcelo) · sugestão para QUA 16/12 ou SEX 18/12, 15h
+Tema: seu delivery na tela inicial do cliente · 20 a 25 s · gravação de tela do celular (sem narração ou com voz)
+
+0-3 s   WhatsApp do cliente rolando atrás do link. Texto na tela: "Você perde pedido de R$ 60 pro app porque seu link some no WhatsApp?"
+3-8 s   Cliente desiste e toca no ícone do app de delivery. Texto: "O app tá a 1 toque. O seu link, não."
+8-14 s  Abre o cardápio digital Fácil Web, aparece o aviso "Adicionar nosso delivery à tela inicial", toca. Texto: "Seu delivery na tela inicial"
+14-20 s Tela inicial do celular com o ícone do restaurante; toca e abre direto no cardápio. Texto: "Na próxima fome, 1 toque"
+20-25 s Dashboard com o card "Adicionou Atalho". Encerramento: logo + "Seu delivery a 1 toque" + @facilweb (sem chamada na tela final).
+Acabamento: OpusClip (efeitos sonoros nas viradas), conforme OPERACAO.md.
+Legenda: reaproveitar a de 17/12.
+Pendente: o vídeo; confirmar se o aviso aparece também no iPhone (o card do dashboard diz "Android").

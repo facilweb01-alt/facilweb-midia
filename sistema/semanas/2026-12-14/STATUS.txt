@@ -1,0 +1,17 @@
+SEMANA 14 a 20/12/2026 · STATUS: PENDENTE de aprovação do Marcelo (enviado em 10/12/2026 pela tarefa semanal).
+Nada commitado em pasta de data, nada agendado no n8n.
+
+Calendário (Brasília -> UTC)
+TER 15/12 15:00 (18:00Z) CARROSSEL 7 "Seu cupom de Natal de 10% ainda vale em janeiro?" (reaproveitado do pacote de 12/12, nunca publicado; hook 80.8) + 3 stories 15:10/15:12/15:14
+QUI 17/12 15:00 (18:00Z) CARROSSEL 7 NOVO "Você perde pedido de R$ 60 pro app porque seu link some no WhatsApp?" (atalho do delivery na tela inicial + dashboard; hook 72.1) + 3 stories 15:10/15:12/15:14
+SÁB 19/12 09:30 (12:30Z) CARROSSEL 7 "Seu delivery perde pedido de R$ 62 por causa do frete?" (reaproveitado do pacote de 08/12, nunca publicado; hook 77.8) + 3 stories 09:40/09:42/09:44
+REEL: só roteiro (roteiro-reel-PENDENTE.txt, atalho na tela inicial), aguardando vídeo.
+Legendas: caption.py PRONTA nas 3; detect.py 83.6 / 81.0 / 73.9 APROVADO.
+Artes: gerar_semana.py (padrão v3 de 16/11, logo no selo branco nas 30 peças). Itens do n8n prontos em agenda-n8n.json (12 itens).
+Pendências para o Marcelo: (17/12) confirmar que o aviso "Adicionar nosso delivery à tela inicial" aparece pra todo cliente e se funciona no iPhone (o card do dashboard diz "Android"); os números do dashboard são da conta de demonstração; R$ 60 é exemplo.
+(15/12) as mesmas do pacote de 12/12: o cardápio aplica sozinho mínimo/validade/quantidade? NATAL10, R$ 30 e 50 primeiros são exemplo.
+(19/12) as mesmas do pacote de 08/12: "Grátis acima" é o frete grátis por valor do pedido? R$ 62/R$ 70 são exemplo.
+Se o Marcelo aprovar o pacote antigo de 07-13/12 em vez deste, os posts de 15/12 e 19/12 saem daqui (não repetir).
+Métricas: conector da Meta (Pipeboard) no limite semanal em 10/12; sem números novos.
+Pacotes anteriores (23-29/11, 30/11-06/12, 07-13/12) seguem sem aprovação e não publicados.
+Prévia para aprovação: https://claude.ai/artifact/8reTDRXqVwkum2VuvXzPut
