@@ -145,3 +145,58 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1640;font-fam
 .medCard .mg span{font-family:"Archivo Black";font-size:44px;color:var(--cob);margin-left:6px}
 .medCard .mn{margin-top:26px;font:700 28px Inter;color:#7a849c}
 .medSelo{position:absolute;left:50%;top:1010px;padding:22px 38px;border-radius:999px;background:var(--ama);color:var(--tinta);font:900 40px Inter;white-space:nowrap;box-shadow:0 20px 50px #0007}
+
+/* 02/12/2026: lançamento das Medidas */
+.cam4{background:radial-gradient(120% 80% at 50% 30%,#3a4566 0%,#1a2036 60%,#0d1120 100%)}
+.cam4 .sala{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#0000,#00000055),repeating-linear-gradient(90deg,#ffffff08 0 2px,#0000 2px 120px)}
+.fig4{position:absolute;left:50%;top:50%;height:74%;aspect-ratio:132/200;transform:translate(-50%,-53%)}
+.fig4 svg,.sil4 svg{width:100%;height:100%;overflow:visible}
+.sil4{position:absolute;left:50%;top:50%;height:74%;aspect-ratio:132/200;transform:translate(-50%,-53%)}
+.sil4 g{stroke-linejoin:round}
+.voz4{position:absolute;left:36px;top:120px;padding:16px 26px;border-radius:999px;background:#fff;color:var(--tinta);font:900 34px Inter;box-shadow:0 14px 30px #0008}
+.fita4{position:absolute;display:flex;gap:18px;justify-content:center}
+.slot4{position:relative;width:170px;height:230px;border-radius:24px;border:5px dashed #ffffff55;background:#ffffff10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px}
+.slot4 svg{position:absolute;top:14px;height:150px;width:auto}
+.slot4 svg g{fill:none;stroke:#ffffff66;stroke-width:2.2}
+.slot4.on{border:5px solid #4ade80;background:#4ade8022}
+.slot4.on svg g{stroke:#4ade80;fill:rgba(74,222,128,.18)}
+.slot4 span{font:800 26px Inter}
+.slot4 b{position:absolute;right:-12px;top:-12px;width:56px;height:56px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font:900 32px Inter;transform:scale(0)}
+.med3 .gord{margin-top:26px;background:var(--cob);color:#fff;border-radius:30px;padding:26px 30px}
+.med3 .gord small{color:#c9d6ff}
+.med3 .gord b{color:#fff;font-size:120px}
+.med3 .gord span{font-family:"Archivo Black";font-size:56px;margin-left:8px}
+.posCard{position:absolute;left:70px;right:70px;top:300px;border-radius:44px;background:#fff;color:var(--tinta);padding:40px 44px;box-shadow:0 40px 90px #0009}
+.posCard .pt{display:flex;justify-content:space-between;align-items:baseline;font-family:"Archivo Black";font-size:56px}
+.posCard .pt b{font-size:120px;color:var(--cob)}.posCard .pt i{font-style:normal}.posCard .pt small{font-size:46px;color:#5a6680}
+.posCard .pr{margin-top:22px}
+.posCard .pl{display:flex;justify-content:space-between;font:800 34px Inter}
+.posCard .pl em{font-style:normal;color:var(--cob)}
+.posCard .trilho{margin-top:10px;height:22px;border-radius:12px;background:#e6eaf7;overflow:hidden}
+.posCard .enche{height:100%;width:0;border-radius:12px;background:var(--cob)}
+.posCard .px{margin-top:30px}
+.posCard .px small{display:block;font:800 30px Inter;color:#5a6680;margin-bottom:10px}
+.posCard .pe{font:800 36px Inter;padding:16px 22px;border-radius:22px;background:#eef2fb;margin-top:12px}
+.grafCard{position:absolute;left:60px;right:60px;top:330px;border-radius:44px;background:#fff;color:var(--tinta);padding:40px 40px 30px;box-shadow:0 40px 90px #0009}
+.grafCard .gt{font-family:"Archivo Black";font-size:60px}
+.grafCard .gs{font:800 32px Inter;color:#5a6680;margin:6px 0 16px}
+.grafCard svg{width:100%;height:auto;overflow:visible}
+.grafCard .tv{font:900 34px Inter;fill:#111a33}
+.grafCard .gd{display:flex;justify-content:space-between;font:800 28px Inter;color:#5a6680;padding:0 10px}
+.grafTag{z-index:3}
+/* 03/12/2026: lançamento da Academia */
+.exCard{position:absolute;width:480px;height:450px;border-radius:40px;background:#fff;color:var(--tinta);overflow:hidden;box-shadow:0 30px 60px #0007}
+.exFoto{height:280px;overflow:hidden}
+.exFoto img{width:100%;height:100%;object-fit:cover}
+.exNome{padding:22px 30px 0;font-family:"Archivo Black";font-size:40px;white-space:nowrap;line-height:1.02}
+.exSer{position:absolute;left:30px;bottom:24px;padding:8px 22px;border-radius:999px;background:var(--ama);font:900 34px Inter}
+.cron{position:absolute;left:50%;top:470px;width:700px;height:700px}
+.cron svg{position:absolute;inset:0}
+.cFase{position:absolute;left:50%;top:150px;transform:translateX(-50%);padding:10px 30px;border-radius:999px;font:900 40px Inter;color:var(--tinta);background:var(--ama)}
+.cSeg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Archivo Black";font-size:250px;line-height:1;white-space:nowrap;text-shadow:0 12px 40px #0008}
+.cSeg small{font-size:90px;color:var(--ama)}
+.cRod{position:absolute;left:0;right:0;top:500px;text-align:center;font:800 36px Inter;opacity:.85}
+.cronEx{position:absolute;left:50%;top:1230px;width:900px;height:200px;border-radius:40px;background:#fff;color:var(--tinta);display:flex;align-items:center;gap:30px;padding:20px;box-shadow:0 30px 60px #0007}
+.cronEx img{width:240px;height:160px;border-radius:26px;object-fit:cover;flex:none}
+.cronEx small{display:block;font:800 30px Inter;color:#5a6680}
+.cronEx b{font-family:"Archivo Black";font-size:54px;line-height:1.05}

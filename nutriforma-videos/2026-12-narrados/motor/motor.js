@@ -211,7 +211,7 @@ B.camcorpo = function (c, el) {
   const cam = mk("div", "cam", null, el); set(cam, { left: P.x + "px", top: P.y + "px", width: P.w + "px", height: P.h + "px" });
   const v = midia(c.src, cam, "camVid");
   const sil = mk("div", "camSil", `<svg viewBox="0 0 100 200"><g fill="none" stroke="white" stroke-opacity="0.85" stroke-width="1.2" stroke-dasharray="3 2">${SIL_FRENTE}</g></svg>`, cam);
-  const anel = mk("div", "camAnel", "<i></i><span>Medindo a cintura…</span>", cam);
+  const anel = mk("div", "camAnel", `<i></i><span>${c.medindo_cintura || "Medindo a cintura…"}</span>`, cam);
   const topo = mk("div", "camTopo", "Foto 1 de 2: de frente", cam);
   const pe = mk("div", "camPe", `<p>Ótimo! Fique parado…</p><div class="disparo"></div>`, cam);
   const conta = mk("div", "camConta", "", cam); const brilho = mk("div", "brilhoV", null, cam);
@@ -230,7 +230,7 @@ B.camcorpo = function (c, el) {
     const kl = eo(lin(t, ld - 0.1, ld + 0.25)); v.style.opacity = 1 - kl; cam.style.background = "#000";
     set(sil, { opacity: 0.9 });
     let fl = 0; [f1, f2].forEach(a => { if (t >= a) fl = Math.max(fl, 0.95 * Math.exp(-6 * (t - a))); }); brilho.style.opacity = fl;
-    $("p", pe).textContent = t >= ld ? (t >= f2 ? "Pronto! Medindo no seu celular…" : "Agora de lado. Fique parado…") : (t >= f1 ? "Foto 1 ✓" : "Ótimo! Fique parado…");
+    $("p", pe).textContent = t >= ld ? (t >= f2 ? (c.medindo || "Pronto! Medindo no seu celular…") : "Agora de lado. Fique parado…") : (t >= f1 ? "Foto 1 ✓" : "Ótimo! Fique parado…");
     const kt = back(lin(t, f1 + 0.25, f1 + 0.6)); set(th, { display: t >= f1 + 0.25 ? "block" : "none", left: (P.x + P.w - 210) + "px", top: (P.y + 90) + "px", transform: `scale(${Math.max(0, kt)}) rotate(${4 - (1 - kt) * 20}deg)` });
     const ka = lin(t, ld + 0.2, ld + 0.5); set(anel, { opacity: ka, transform: `translate(-50%,-50%) scale(${0.9 + 0.08 * Math.sin(t * 6)})` });
   };
@@ -246,6 +246,134 @@ B.medida = function (c, el) {
     const as = em(c.selo_em, c), ks = back(lin(t, as, as + 0.4)); set(selo, { display: t >= as ? "block" : "none", transform: `translateX(-50%) rotate(${-3 + (1 - ks) * 15}deg) scale(${Math.max(0, ks)})` });
   };
 };
+
+// ---------- cenas novas (02/12/2026, lançamento das Medidas): câmera das 4 fotos com o boneco do app, medidas, postura e evolução ----------
+const SIL_A = '<ellipse cx="50" cy="22" rx="9" ry="11"/><path d="M44 33 Q50 37 56 33 L69 39 Q73 41 76 44 L109 84 Q112 88 109 91 Q106 93 103 90 L68 57 L66 80 L68 100 L66 188 L55 188 L51 114 L49 114 L45 188 L34 188 L32 100 L34 80 L32 57 L-3 90 Q-6 93 -9 91 Q-12 88 -9 84 L24 44 Q27 41 31 39 Z"/>';
+const SIL_L = '<ellipse cx="50" cy="22" rx="9" ry="11"/><path d="M46 34 L56 34 Q62 44 60 60 Q64 78 60 98 L62 188 L50 188 L48 112 L45 188 L38 188 L40 98 Q36 78 40 60 Q38 44 46 34 Z"/><path d="M47 40 Q43 50 47 60 Q49 64 54 63 L64 61 Q67 59 66 55 Q65 52 61 52 L54 53 Q55 46 53 40 Z"/>';
+// pessoa desenhada (sem rosto): corpo, roupa de treino e braços que giram no ombro
+function pessoaSVG() {
+  return `<svg viewBox="-16 0 132 200" class="pessoa"><defs><linearGradient id="pele" x1="0" x2="1"><stop offset="0" stop-color="#f1c9a8"/><stop offset="1" stop-color="#d9a985"/></linearGradient></defs>
+  <g class="bE"><path d="M33 40 L25 44 L14 98 Q13 104 18 104 Q22 104 22 99 L33 55 Z" fill="url(#pele)"/></g>
+  <g class="bD"><path d="M67 40 L75 44 L86 98 Q87 104 82 104 Q78 104 78 99 L67 55 Z" fill="url(#pele)"/></g>
+  <path d="M43 32 Q50 36 57 32 L67 38 Q70 40 69 46 L66 80 L68 100 L66 188 L55 188 L51 114 L49 114 L45 188 L34 188 L32 100 L34 80 L31 46 Q30 40 33 38 Z" fill="url(#pele)"/>
+  <path d="M33 44 Q50 50 67 44 L66 68 Q50 72 34 68 Z" fill="#1f3fa8"/>
+  <path d="M33 92 Q50 96 67 92 L68 110 L52 116 L50 112 L48 116 L32 110 Z" fill="#14267a"/>
+  <ellipse cx="50" cy="20" rx="9.5" ry="11.5" fill="url(#pele)"/><path d="M40 18 Q41 6 50 6 Q60 6 60 18 Q57 11 50 11 Q43 11 40 18 Z" fill="#3b2a20"/>
+  </svg>`;
+}
+B.camcorpo4 = function (c, el) {
+  const P = c.painel || { x: 150, y: 230, w: 780, h: 1180 };
+  const cam = mk("div", "cam cam4", null, el); set(cam, { left: P.x + "px", top: P.y + "px", width: P.w + "px", height: P.h + "px" });
+  mk("div", "sala", null, cam);
+  const fig = mk("div", "fig4", pessoaSVG(), cam);
+  const sil = mk("div", "sil4", `<svg viewBox="-16 0 132 200"><g>${SIL_A}</g></svg>`, cam);
+  const topo = mk("div", "camTopo", "Foto 1 de 4: de frente", cam);
+  const pe = mk("div", "camPe", `<p>Abra os braços em A</p><div class="disparo"></div>`, cam);
+  const voz = mk("div", "voz4", "🔊 A voz te guia", cam);
+  const conta = mk("div", "camConta", "", cam); const brilho = mk("div", "brilhoV", null, cam);
+  const fita = mk("div", "fita4", null, el); set(fita, { left: P.x + "px", top: (P.y + P.h + 26) + "px", width: P.w + "px" });
+  const NOMES = ["Frente", "Lado", "Costas", "Lado"];
+  const slots = NOMES.map((n, i) => mk("div", "slot4", `<svg viewBox="-16 0 132 200"><g>${i % 2 ? SIL_L : SIL_A}</g></svg><span>${n}</span><b>✓</b>`, fita));
+  const bE = $(".bE", fig), bD = $(".bD", fig);
+  return t => {
+    const kin = back(lin(t, c.t0, c.t0 + 0.5)); set(cam, { opacity: Math.min(1, Math.max(0, kin * 1.4)), transform: `scale(${0.88 + 0.12 * Math.min(kin, 1.04)})` });
+    set(fita, { opacity: lin(t, c.t0 + 0.3, c.t0 + 0.7) });
+    const av = em(c.voz, c), vd = em(c.verde, c);
+    // braços: caídos → abertos em A até a palavra "verde"
+    const ab = eio(lin(t, av, vd - 0.15)); const ang = 1 + 21 * ab;
+    bE.setAttribute("transform", `rotate(${ang} 33 41)`); bD.setAttribute("transform", `rotate(${-ang} 67 41)`);
+    const ok = t >= vd - 0.1; const g = $("g", sil);
+    g.setAttribute("stroke", ok ? "#4ade80" : (t >= av - 0.3 ? "#fbbf24" : "#ffffff")); g.setAttribute("fill", ok ? "rgba(74,222,128,0.16)" : "none");
+    g.setAttribute("stroke-width", ok ? "1.9" : "1.3"); g.setAttribute("stroke-dasharray", ok ? "" : "3 2");
+    sil.style.filter = ok ? `drop-shadow(0 0 ${14 + 8 * Math.sin(t * 8)}px #4ade80)` : "none";
+    $("p", pe).textContent = ok ? (t >= vd + 1.0 ? "Pronto! ✓" : "Isso! Fique parado") : "Abra os braços em A";
+    $("p", pe).style.color = ok ? "#4ade80" : "#fbbf24";
+    const kv = back(lin(t, av, av + 0.35)); set(voz, { opacity: Math.min(1, Math.max(0, kv)), transform: `scale(${0.7 + 0.3 * Math.min(kv, 1)}) rotate(-3deg)` });
+    // 3-2-1 e o disparo
+    const f1 = vd + 0.9, dc = f1 - t; conta.textContent = dc > 0 && dc <= 0.9 && ok ? String(Math.ceil(dc / 0.3)) : "";
+    let fl = t >= f1 ? 0.95 * Math.exp(-6 * (t - f1)) : 0;
+    // as outras 3 fotos entram em seguida
+    const passo = c.passo || 0.5;
+    slots.forEach((s, i) => { const a = f1 + i * passo; const k = back(lin(t, a, a + 0.3)); s.classList.toggle("on", t >= a); $("b", s).style.transform = `scale(${Math.max(0, k)})`; if (i && t >= a) fl = Math.max(fl, 0.5 * Math.exp(-8 * (t - a))); });
+    brilho.style.opacity = fl;
+    const n = Math.min(4, Math.max(1, 1 + Math.floor((t - f1) / passo) + (t >= f1 ? 1 : 0)));
+    topo.textContent = t >= f1 + 3 * passo + 0.3 ? "4 fotos ✓ Medindo no seu celular…" : `Foto ${Math.min(n, 4)} de 4: ${["de frente", "lado direito", "de costas", "lado esquerdo"][Math.min(n, 4) - 1]}`;
+    const lado = t >= f1 + 0.05 && Math.min(n, 4) % 2 === 0; set(fig, { opacity: t >= f1 + 0.05 ? 0.1 : 1 }); g.innerHTML = lado ? SIL_L : SIL_A;
+  };
+};
+B.medida3 = function (c, el) {
+  const C = mk("div", "medCard med3", `<div class="mt">${c.titulo || "Suas medidas"}</div><div class="mg"><div><small>Cintura</small><b class="v1">–</b><span>cm</span></div><div><small>Quadril</small><b class="v3">–</b><span>cm</span></div></div><div class="gord"><small>Gordura (estimativa)</small><b class="v2">–</b><span>%</span></div><div class="mn">Estimativa pelas fotos · não é exame</div>`, el);
+  return t => {
+    const k = back(lin(t, c.t0, c.t0 + 0.45)); set(C, { opacity: Math.min(1, Math.max(0, k)), transform: `translateY(${(1 - Math.min(k, 1)) * 500}px) rotate(${-2 + (1 - k) * 8}deg)` });
+    const n = (v, a) => t < a - 0.05 ? "–" : fmt(v * (0.7 + 0.3 * eo(lin(t, a - 0.05, a + 0.7))), 1);
+    $(".v1", C).textContent = n(c.cintura, em(c.em1, c)); $(".v3", C).textContent = n(c.quadril, em(c.em3, c));
+    const a2 = em(c.em2, c), p2 = eo(lin(t, a2 - 0.05, a2 + 0.8)); $(".v2", C).textContent = t < a2 - 0.05 ? "–" : `${Math.round(c.gmin * (0.6 + 0.4 * p2))}–${Math.round(c.gmax * (0.6 + 0.4 * p2))}`;
+    const kg = t >= a2 + 0.8 ? 1 + 0.06 * Math.exp(-6 * (t - a2 - 0.8)) * Math.cos((t - a2 - 0.8) * 18) : 1; $(".gord", C).style.transform = `scale(${kg})`;
+  };
+};
+B.postura = function (c, el) {
+  const R = c.regioes || [["Cabeça e pescoço", 82], ["Ombros", 90], ["Quadril (pelve)", 95], ["Joelhos", 100]];
+  const C = mk("div", "posCard", `<div class="pt"><span>Postura</span><b><i class="pv">0</i><small>/100</small></b></div>${R.map(r => `<div class="pr"><div class="pl"><span>${r[0]}</span><em>0</em></div><div class="trilho"><div class="enche"></div></div></div>`).join("")}<div class="px"><small>Para melhorar</small>${(c.exercicios || []).map(e => `<div class="pe">💪 ${e}</div>`).join("")}</div>`, el);
+  const linhas = [...C.querySelectorAll(".pr")], ex = [...C.querySelectorAll(".pe")];
+  return t => {
+    const k = back(lin(t, c.t0, c.t0 + 0.45)); set(C, { opacity: Math.min(1, Math.max(0, k)), transform: `translateY(${(1 - Math.min(k, 1)) * 500}px) rotate(${2 - (1 - k) * 8}deg)` });
+    const a = em(c.em, c); $(".pv", C).textContent = Math.round((c.nota || 88) * eo(lin(t, a - 0.05, a + 0.9)));
+    linhas.forEach((l, i) => { const b = c.t0 + 0.4 + i * 0.18; const p = eo(lin(t, b, b + 0.6)); $(".enche", l).style.width = (R[i][1] * p) + "%"; $("em", l).textContent = Math.round(R[i][1] * p); });
+    const ae = em(c.ex_em, c); ex.forEach((e, i) => { const kk = back(lin(t, ae + i * 0.2, ae + i * 0.2 + 0.35)); set(e, { opacity: Math.min(1, Math.max(0, kk)), transform: `translateX(${(1 - Math.min(kk, 1)) * 300}px)` }); });
+  };
+};
+B.grafico = function (c, el) {
+  const pts = c.pontos || [92, 91, 89.6, 88.5]; const mx = Math.max(...pts) + 1, mn = Math.min(...pts) - 1;
+  const xy = pts.map((v, i) => [60 + i * (820 / (pts.length - 1)), 40 + (mx - v) / (mx - mn) * 360]);
+  const d = xy.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const C = mk("div", "grafCard", `<div class="gt">${c.titulo || "Sua evolução"}</div><div class="gs">Cintura (cm)</div><svg viewBox="0 0 940 460"><path class="ln" d="${d}" fill="none" stroke="#1f3fa8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>${xy.map((p, i) => `<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="16" fill="#fff" stroke="#1f3fa8" stroke-width="8"/><text x="${p[0]}" y="${p[1] - 30}" text-anchor="middle" class="tv">${fmt(pts[i], 1)}</text>`).join("")}</svg><div class="gd">${(c.datas || ["1º dia", "2 sem.", "4 sem.", "6 sem."]).map(x => `<span>${x}</span>`).join("")}</div>`, el);
+  const selo = mk("div", "medSelo", c.selo || "🔒 As fotos ficam só no seu celular", el); selo.style.top = (c.selo_y || 1180) + "px";
+  const tag = mk("div", "tag am grafTag", `<small>Cintura</small>${c.queda || "−3,5 cm"}`, el);
+  const ln = $(".ln", C); const L = ln.getTotalLength ? 2000 : 2000; ln.style.strokeDasharray = L; const cs = [...C.querySelectorAll(".pt")], tv = [...C.querySelectorAll(".tv")];
+  return t => {
+    const k = back(lin(t, c.t0, c.t0 + 0.45)); set(C, { opacity: Math.min(1, Math.max(0, k)), transform: `translateY(${(1 - Math.min(k, 1)) * 500}px)` });
+    const a = em(c.em, c), p = eo(lin(t, a, a + 1.4)); ln.style.strokeDashoffset = L * (1 - p);
+    cs.forEach((ci, i) => { const on = p >= i / (pts.length - 1) - 0.01; ci.style.opacity = on ? 1 : 0; tv[i].style.opacity = on ? 1 : 0; });
+    const at = a + 1.4; const kt = back(lin(t, at, at + 0.35)); set(tag, { display: t >= at ? "block" : "none", left: "640px", top: "330px", transform: `scale(${Math.max(0, kt)}) rotate(4deg)` });
+    const as = em(c.selo_em, c), ks = back(lin(t, as, as + 0.4)); set(selo, { display: t >= as ? "block" : "none", transform: `translateX(-50%) rotate(${-3 + (1 - ks) * 15}deg) scale(${Math.max(0, ks)})` });
+  };
+};
+
+// ---------- cenas novas (03/12/2026, lançamento da Academia): cartões dos exercícios com foto e cronômetro do circuito ----------
+B.exfotos = function (c, el) {
+  const ti = mk("div", "gtitulo", c.titulo, el);
+  const cs = c.itens.map((it, i) => { const e = mk("div", "exCard", `<div class="exFoto"><img src="${it.img}"></div><div class="exNome">${it.nome}</div><div class="exSer">${it.series}</div>`, el); set(e, { left: (50 + (i % 2) * 500) + "px", top: (520 + Math.floor(i / 2) * 490) + "px" }); return { it, e, i }; });
+  return t => {
+    const k = back(lin(t, c.t0, c.t0 + 0.4)); set(ti, { opacity: Math.min(1, Math.max(0, k)), transform: `translateY(${(1 - k) * 40}px)` });
+    cs.forEach(({ it, e, i }) => {
+      const a = it.em != null ? em(it.em, c) : c.t0 + 0.2 + i * 0.12; const kin = back(lin(t, a, a + 0.4));
+      set(e, { opacity: Math.min(1, Math.max(0, kin * 1.4)), transform: `translateY(${(1 - Math.min(kin, 1)) * 300}px) rotate(${(i % 2 ? 2 : -2) * (1 - 0.5 * Math.min(kin, 1))}deg) scale(${0.8 + 0.2 * Math.min(kin, 1.05)})` });
+      const s = $(".exSer", e), as = em(c.ser_em ?? c.t0 + 0.8, c) + i * 0.08, ks = back(lin(t, as, as + 0.3)); set(s, { transform: `scale(${Math.max(0, ks)}) rotate(-4deg)` });
+      $("img", e).style.transform = `scale(${1.08 - 0.06 * lin(t, c.t0, c.t1)})`;
+    });
+  };
+};
+B.cronometro = function (c, el) {
+  c.ex = c.itens[0]; c.prox = c.itens[1];
+  const R = 300, CIRC = 2 * Math.PI * R;
+  const ti = mk("div", "gtitulo", c.titulo, el); ti.style.textAlign = "center";
+  const W = mk("div", "cron", `<svg viewBox="0 0 700 700"><circle cx="350" cy="350" r="${R}" fill="#0b164099" stroke="#ffffff26" stroke-width="40"/><circle class="arc" cx="350" cy="350" r="${R}" fill="none" stroke="#f7c64a" stroke-width="40" stroke-linecap="round" transform="rotate(-90 350 350)" stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="0"/></svg><div class="cFase">Exercício</div><div class="cSeg"><b>0</b><small>s</small></div><div class="cRod">Rodada 1 de 3</div>`, el);
+  const ex = mk("div", "cronEx", `<img src="${c.ex.img}"><div><small class="cl">Agora</small><b class="cn">${c.ex.nome}</b></div>`, el);
+  const arc = $(".arc", W), num = $("b", W), fase = $(".cFase", W);
+  return t => {
+    const k = back(lin(t, c.t0, c.t0 + 0.45)); set(ti, { opacity: Math.min(1, Math.max(0, k)), transform: `translateY(${(1 - k) * 40}px)` });
+    set(W, { transform: `translateX(-50%) scale(${Math.max(0, 0.7 + 0.3 * Math.min(k, 1.05))})`, opacity: Math.min(1, Math.max(0, k * 1.4)) });
+    const p = em(c.pausa, c), a0 = c.t0 + 0.3; let seg, tot, emPausa = t >= p;
+    if (!emPausa) { tot = c.trabalho || 40; seg = Math.max(1, tot - Math.floor((t - a0) * (c.ritmo || 6))); }
+    else { tot = c.descanso || 20; seg = Math.max(1, tot - Math.floor((t - p) * (c.ritmo || 6))); }
+    if (t < a0) seg = c.trabalho || 40;
+    num.textContent = seg; arc.setAttribute("stroke-dashoffset", (CIRC * (1 - seg / tot)).toFixed(1)); arc.setAttribute("stroke", emPausa ? "#22c86b" : "#f7c64a");
+    fase.textContent = emPausa ? "Pausa" : "Exercício"; fase.style.background = emPausa ? "#22c86b" : "#f7c64a";
+    const kp = emPausa ? 1 + 0.1 * Math.exp(-7 * (t - p)) : 1; $(".cSeg", W).style.transform = `translate(-50%,-50%) scale(${kp})`;
+    const ke = back(lin(t, c.t0 + 0.25, c.t0 + 0.65)); set(ex, { opacity: Math.min(1, Math.max(0, ke)), transform: `translateX(-50%) translateY(${(1 - Math.min(ke, 1)) * 200}px)` });
+    $(".cl", ex).textContent = emPausa ? "Próximo" : "Agora"; $(".cn", ex).textContent = emPausa ? c.prox.nome : c.ex.nome; $("img", ex).src = emPausa ? c.prox.img : c.ex.img;
+  };
+};
 cenas.forEach(c => { c.el = mk("div", "cena", null, palco); c.up = B[c.tipo](c, c.el); });
 
 // ---------- legenda ----------
@@ -253,7 +381,7 @@ const leg = $("#leg");
 function legenda(t, c) {
   const gi = G.findIndex((g, i) => t >= g[0].a - 0.05 && (i === G.length - 1 || t < G[i + 1][0].a - 0.05));
   if (gi < 0 || !c || c.tipo === "fim" || c.sem_legenda) { leg.innerHTML = ""; leg.dataset.g = ""; return; }
-  const g = G[gi]; if (leg.dataset.g != gi) { leg.innerHTML = g.map(x => `<span>${x.w}</span>`).join(""); leg.dataset.g = gi; }
+  const g = G[gi]; if (leg.dataset.g !== String(gi)) { leg.innerHTML = g.map(x => `<span>${x.w}</span>`).join(""); leg.dataset.g = gi; }
   const sp = [...leg.children];
   g.forEach((x, j) => { const k = back(lin(t, x.a - 0.04, x.a + 0.16)); const vis = t >= x.a - 0.04; set(sp[j], { opacity: vis ? 1 : 0, transform: `scale(${vis ? 0.75 + 0.25 * Math.min(k, 1.08) : 0.7})`, color: DEST.has(x.n) ? "#f7c64a" : "#fff" }); });
   const u = g[g.length - 1]; const fimg = u.a + u.d + 0.4; leg.style.opacity = gi < G.length - 1 ? 1 : 1 - lin(t, fimg, fimg + 0.2);

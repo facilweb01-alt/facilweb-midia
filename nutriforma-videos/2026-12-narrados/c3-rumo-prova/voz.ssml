@@ -1,0 +1,11 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="pt-BR"><voice name="pt-BR-FranciscaNeural"><prosody rate="+8%">
+<bookmark mark="s1"/>Você quer correr dez quilômetros, mas não sabe o treino de amanhã?<break time="250ms"/>
+<bookmark mark="s2"/>Responde seis perguntas: o seu nível, a distância, os dias e a data da prova.<break time="250ms"/>
+<bookmark mark="s3"/>O plano sai semana a semana, com contagem regressiva.<break time="250ms"/>
+<bookmark mark="s4"/>Às seis da manhã, o treino do dia chega no seu uótsap.<break time="250ms"/>
+<bookmark mark="s5"/>Correu? Manda: corri cinco quilômetros em trinta e dois minutos.<break time="250ms"/>
+<bookmark mark="s6"/>Tem relógio Garmin? A corrida entra sozinha.<break time="250ms"/>
+<bookmark mark="s7"/>E o calendário de provas, para escolher a próxima.<break time="250ms"/>
+<bookmark mark="s8"/>Bora pra largada?<break time="250ms"/>
+<bookmark mark="fim"/>Nutriforma. <break time="150ms"/>Dieta e corrida no mesmo app. <break time="200ms"/>Teste grátis por sete dias.
+</prosody></voice></speak>

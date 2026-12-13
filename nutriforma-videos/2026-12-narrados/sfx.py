@@ -41,6 +41,23 @@ for c in cenas:  # 01/12/2026: visor (obturador na foto, pop em cada alimento) e
     if c["tipo"] == "medida":
         for k in ("em1", "em2", "selo_em"):
             h.append((POP, em(c.get(k), c), "peak", -6, 1))
+    if c["tipo"] == "camcorpo4":  # 02/12/2026: obturador na 1ª foto (boneco verde + 0,9 s)
+        f1 = em(c.get("verde"), c) + 0.9
+        h.append((SHUTTER, f1, "peak", -4, 3))
+        h.append((CHIME, f1 + 3 * c.get("passo", 0.5) + 0.2, "peak", -6, 2))
+    if c["tipo"] == "medida3":
+        for k in ("em1", "em3"):
+            h.append((POP, em(c.get(k), c), "peak", -6, 1))
+        h.append((CHIME, em(c.get("em2"), c) + 0.8, "peak", -6, 2))
+    if c["tipo"] == "postura":
+        h.append((CHIME, em(c.get("em"), c) + 0.9, "peak", -6, 2))
+    if c["tipo"] == "grafico":
+        h.append((POP, em(c.get("em"), c) + 1.4, "peak", -5, 2))
+        h.append((POP, em(c.get("selo_em"), c), "peak", -6, 1))
+    if c["tipo"] == "exfotos":  # 03/12/2026: pop nos cartões e nas séries
+        h.append((POP, em(c.get("ser_em"), c), "peak", -6, 1))
+    if c["tipo"] == "cronometro":  # 03/12/2026: sino quando vira pausa
+        h.append((CHIME, em(c.get("pausa"), c), "peak", -5, 2))
     if c["tipo"] == "corrida":
         h.append((SHUTTER, em(c["dir"].get("em"), c), "peak", -4, 3))
 for i, c in enumerate(cenas):
