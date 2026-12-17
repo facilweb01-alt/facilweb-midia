@@ -1,0 +1,11 @@
+REEL (PENDENTE: precisa do vídeo gravado pelo Marcelo) · sugestão para SEG 28/12, 15h (fora da semana do Natal)
+Tema: cliente do Natal volta em janeiro (pontos de fidelidade) · 20 a 25 s · gravação de tela do celular + painel
+
+0-3 s   Celular com o pedido confirmado no cardápio digital (R$ 60). Texto: "Você vendeu R$ 60 pra um cliente novo no Natal. Ele vai voltar?"
+3-8 s   Calendário vira de 24/12 pra janeiro, tela do WhatsApp parada. Texto: "Janeiro esfria e ele esquece você."
+8-14 s  Painel > Pontos de Fidelidade: liga a opção e define R$ por ponto. Texto: "Cada pedido vira ponto"
+14-20 s Extrato do cliente: 3 + 2 = 5 pontos, vale R$ 5. Texto: "Em janeiro, ele troca"
+20-25 s Encerramento: logo + "O cliente do Natal volta" + @facilweb (sem chamada na tela final).
+Acabamento: OpusClip (efeitos sonoros nas viradas), conforme OPERACAO.md.
+Legenda: reaproveitar a de 26/12.
+Pendente: o vídeo; confirmar a regra de pontos que pode aparecer (1 ponto a cada R$ 20 é exemplo da tela demo).
