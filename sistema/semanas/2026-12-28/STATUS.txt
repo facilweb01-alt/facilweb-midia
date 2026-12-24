@@ -1,0 +1,14 @@
+SEMANA 28/12/2026 a 03/01/2027 · STATUS: PENDENTE de aprovação do Marcelo (enviado em 24/12/2026 pela tarefa semanal).
+Nada commitado em pasta de data, nada agendado no n8n.
+
+Calendário (Brasília -> UTC)
+TER 29/12 15:00 (18:00Z) CARROSSEL 7 "Seu garçom ainda corre até o caixa com 4 mesas pedindo a conta?" (POS; o de 23/12, nunca publicado) + 3 stories 15:10/15:12/15:14
+QUA 30/12 15:00 (18:00Z) CARROSSEL 7 "Você perde pedido de R$ 60 pro app porque seu link some no WhatsApp?" (atalho na tela inicial; o de 22/12, nunca publicado) + 3 stories 15:10/15:12/15:14
+SÁB 02/01 09:30 (12:30Z) CARROSSEL 7 "Você vendeu R$ 60 pra um cliente novo nas festas. Ele vai voltar?" (pontos de fidelidade; o de 26/12 trocado de Natal para festas) + 3 stories 09:40/09:42/09:44
+QUI 31/12 e SEX 01/01: sem post (Réveillon / feriado).
+REEL: só roteiro (roteiro-reel-PENDENTE.txt), aguardando vídeo.
+Legendas: caption.py PRONTA nas 3; detect.py 82.6 / 81.0 / 85.5 APROVADO.
+Artes: gerar_semana.py (padrão v3 de 16/11, logo no selo branco nas 30 peças). Itens do n8n prontos em agenda-n8n.json (12 itens).
+Pendências para o Marcelo: (29/12) cena da mesa de 12 / 4 mesas é ilustrativa. (30/12) o aviso "Adicionar à tela inicial" aparece pra todo cliente? funciona no iPhone? números do dashboard são da conta demo; R$ 60 é exemplo. (02/01) regra de pontos 1 a cada R$ 20 / R$ 1 / mínimo 5 é exemplo da tela demo.
+Métricas: lidas em 24/12 (conector da Meta respondeu). Ver log.md.
+Prévia para aprovação: https://claude.ai/artifact/EpfU215mvuKD2zfEe3DUV1

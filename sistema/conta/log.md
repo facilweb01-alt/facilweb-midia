@@ -14,6 +14,10 @@ Histórico usado pelo `/ig-audit`. Dados lidos pelo conector da Meta em
 | 03/11/2026 | carrossel 3D | - | Você paga R$ 4.600 de comissão por mês? | 15 | 55 | 1 | 0 | 0 | 0 | Ensino (conta da comissão) |
 | 04/11/2026 | reel | 21s | Seu garçom ainda corre até o caixa? Agora a mesa paga em 1 minuto. | 23 | 37 | 0 | 0 | 1 | 0 | Tela real (POS, lupa) |
 | 05/11/2026 | reel 3D | 20s | Você paga R$ 4.600 por mês de comissão pro app de delivery? | 73 | 98 | 2 | 0 | 1 | 0 | Ensino (conta da comissão) |
+| 16/12/2026 | reel | 51s | "Não, por enquanto não. Tá dando certo." (Mara, Maroca's) | 55 | 84 | 5 | 0 | 0 | 0 | Depoimento |
+| 17/12/2026 | reel | 46s | O Giovanni não dava conta do WhatsApp na sexta. Você dá? | 21 | 30 | 2 | 0 | 0 | 0 | Depoimento |
+| 18/12/2026 | reel | 30s | Até 30% de cada pedido. Inclusive do cliente que já é seu. | 23 | 34 | 2 | 0 | 0 | 0 | Ensino (conta da comissão) |
+| 21/12/2026 | reel | 49s | 4 donos de restaurante contam o problema que tinham antes. Você ainda tem? | 25 | 42 | 0 | 0 | 0 | 0 | Depoimento (números ainda subindo) |
 
 Mediana de views: 283. Alcance de 1,5% a 6% da base de seguidores por post.
 Amostra de 4 posts: pequena demais para tirar padrão. O `/ig-audit` deve
@@ -31,3 +35,4 @@ esperar pelo menos 15 a 20 posts antes de concluir qualquer coisa.
 - 03/12/2026 (tarefa semanal): conector da Meta (Pipeboard) sem acesso (limite semanal do plano grátis). Métricas de 26/11 a 03/12 não lidas. Os pacotes de 23-29/11 e 30/11-06/12 não tiveram aprovação registrada, então nada deles foi agendado (último post conhecido continua sendo o de 05/11). Pacote de 07-13/12 enviado para aprovação.
 - 10/12/2026 (tarefa semanal): conector da Meta (Pipeboard) sem acesso (limite semanal do plano grátis). Métricas de 03 a 10/12 não lidas. O pacote de 07-13/12 não teve aprovação registrada, então nada dele foi agendado (último post conhecido continua sendo o de 05/11). Pacote de 14-20/12 enviado para aprovação (reaproveita os carrosséis de cupom de Natal e frete grátis, nunca publicados, e traz um novo: atalho na tela inicial).
 - 17/12/2026 (tarefa semanal): conector da Meta (Pipeboard) sem acesso (limite semanal do plano grátis). Métricas de 10 a 17/12 não lidas. O pacote de 14-20/12 não teve aprovação registrada, então nada dele foi agendado (último post conhecido continua sendo o de 05/11). Pacote de 21-27/12 enviado para aprovação (atalho na tela inicial e POS reaproveitados, nunca publicados; novo: cliente do Natal volta em janeiro, pontos de fidelidade).
+- 24/12/2026 (tarefa semanal): conector da Meta respondeu. 4 reels publicados de 16 a 21/12 (fora dos pacotes da tarefa semanal, que seguem sem aprovação): alcance 21 a 55, views 30 a 84, 0 comentários, 0 salvos, 0 envios. O melhor foi o depoimento da Mara (55 de alcance). Conta nos últimos 7 dias: 4.549 seguidores, alcance 56, 13 visitas ao perfil, 0 cliques no link. Leitura: reel de depoimento rende 2 a 4 vezes o alcance dos carrosséis (14-15), mas o CTA QUERO não gerou nenhum comentário. Pacote de 28/12-03/01 enviado para aprovação.

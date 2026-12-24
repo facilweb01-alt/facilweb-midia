@@ -1,0 +1,11 @@
+REEL (PENDENTE: precisa do vídeo gravado pelo Marcelo) · sugestão SEG 04/01, 15h
+Tema: cliente das festas volta em janeiro (pontos de fidelidade) · 20 a 25 s · gravação de tela do celular + painel
+
+0-3 s   Celular com o pedido confirmado no cardápio digital (R$ 60). Texto: "Você vendeu R$ 60 pra um cliente novo nas festas. Ele vai voltar?"
+3-8 s   Calendário vira de 31/12 pra janeiro, tela do WhatsApp parada. Texto: "Janeiro esfria e ele esquece você."
+8-14 s  Painel > Pontos de Fidelidade: liga a opção e define R$ por ponto. Texto: "Cada pedido vira ponto"
+14-20 s Extrato do cliente: 3 + 2 = 5 pontos, vale R$ 5. Texto: "Em janeiro, ele troca"
+20-25 s Encerramento: logo + "O cliente das festas volta" + @facilweb (sem chamada na tela final).
+Acabamento: OpusClip (efeitos sonoros nas viradas), conforme OPERACAO.md.
+Legenda: reaproveitar a de 02/01.
+Alternativa com mais tração: os reels de depoimento de dono (16 a 21/12) tiveram 21 a 55 de alcance, contra 14-15 dos carrosséis. Se houver mais trecho bruto de depoimento gravado, ele rende mais que este roteiro.
