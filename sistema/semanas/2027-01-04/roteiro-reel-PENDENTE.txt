@@ -1,0 +1,12 @@
+REEL (PENDENTE: precisa do vídeo gravado pelo Marcelo) · sugestão QUA 06/01, 15h
+Prioridade 1 (o que mais rendeu): depoimento curto de dono de restaurante, 25 a 45 s.
+  Os reels de depoimento de 16 a 21/12 tiveram 21 a 55 de alcance; os carrosséis, 14 a 15.
+  Se houver trecho bruto de depoimento ainda não usado, mandar: a gente corta, legenda e passa no OpusClip.
+Prioridade 2 (roteiro de tela): abandono de carrinho · 20 a 25 s · gravação de tela do celular + painel
+0-3 s   Celular com carrinho R$ 74 parado no cardápio digital. Texto: "R$ 74 no carrinho e o cliente sumiu?"
+3-8 s   Relógio 21h07 → 21h40, nenhum pedido. Texto: "Ninguém na loja fica sabendo."
+8-14 s  Painel > Abandono de carrinho: marca a opção e define a % de desconto. Texto: "Liga com um clique"
+14-20 s Chega o aviso no WhatsApp do cliente. Texto: "O sistema lembra o cliente"
+20-25 s Encerramento: logo + "Carrinho parado vira pedido" + @facilweb (sem chamada na tela final).
+Acabamento: OpusClip (efeitos sonoros nas viradas), conforme OPERACAO.md.
+Legenda: reaproveitar a de 07/01.

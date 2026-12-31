@@ -1,0 +1,13 @@
+SEMANA 04 a 10/01/2027 · STATUS: PENDENTE de aprovação do Marcelo (enviado em 31/12/2026 pela tarefa semanal).
+Nada commitado em pasta de data, nada agendado no n8n.
+
+Calendário (Brasília -> UTC)
+TER 05/01 15:00 (18:00Z) CARROSSEL 7 "Você vendeu R$ 60 pra um cliente novo nas festas. Ele vai voltar?" (pontos de fidelidade; o de 02/01, nunca publicado) + 3 stories 15:10/15:12/15:14
+QUI 07/01 15:00 (18:00Z) CARROSSEL 7 "R$ 74 no carrinho e o cliente sumiu?" (abandono de carrinho; o de 01/12, nunca publicado, sem "dezembro") + 3 stories 15:10/15:12/15:14
+SÁB 09/01 09:30 (12:30Z) CARROSSEL 7 "Seu delivery perde pedido de R$ 62 por causa do frete?" (frete grátis; o de 08/12, nunca publicado, sem "dezembro") + 3 stories 09:40/09:42/09:44
+REEL: só roteiro (roteiro-reel-PENDENTE.txt), aguardando vídeo.
+Legendas: caption.py PRONTA nas 3; detect.py 85.5 / 88.5 / 73.9 APROVADO.
+Artes: gerar_semana.py (padrão v3 de 16/11, logo no selo branco nas 30 peças). Itens do n8n prontos em agenda-n8n.json (12 itens).
+Pendências para o Marcelo: (05/01) regra de pontos 1 a cada R$ 20 / R$ 1 / mínimo 5 é exemplo da tela demo. (07/01) o aviso do abandono de carrinho chega pelo WhatsApp? texto padrão "Olá, Ana! Os itens do seu carrinho..." confere? R$ 74 é exemplo. (09/01) "Grátis acima" no topo do painel é o frete grátis por valor do pedido? o tempo de entrega/retirada aparece pro cliente? R$ 62 / R$ 70 são exemplo.
+Métricas: conector da Meta (Pipeboard) sem acesso em 31/12 (limite semanal do plano grátis). Não lidas.
+Prévia para aprovação: https://claude.ai/artifact/HfTQcCfRG7LmU7ZUmSH1AU
